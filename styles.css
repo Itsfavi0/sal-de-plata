@@ -45,6 +45,14 @@
   box-sizing: border-box;
 }
 
+/* Los enlaces del menú deslizan la página en vez de saltar.
+   Se respeta a quien pidió reducir el movimiento en su sistema. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
   background: var(--negativo);
