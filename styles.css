@@ -1,5 +1,26 @@
-/* Sal de Plata — hoja de estilos. Se diseña primero para celular (320 px)
-   y se amplía con media queries al final del archivo. */
+/* ==========================================================================
+   Sal de Plata — hoja de estilos
+   Se diseña primero para celular (320 px) y se amplía con media queries
+   al final del archivo (768 px y 1024 px). Buscar el número para saltar.
+
+   INDICE
+    1. Base ................................ variables, reinicio, tipografía
+    2. Botones
+    3. Cabecera
+    4. Hero ................................ titular y hoja de contactos
+    5. Secciones ........................... fondos y títulos compartidos
+    6. Tabla de procesos
+    7. Escaneo y extras
+    8. Lo que recibes
+    9. Cómo enviar: pasos
+   10. Sobre de revelado (formulario)
+   11. Pie de página
+   12. Estados :hover y :focus
+   13. Casos límite
+   14. Tableta: 768 px
+   15. Escritorio: 1024 px
+   16. Alto contraste de Windows
+   ========================================================================== */
 
 :root {
   --negativo: #121110;
@@ -16,7 +37,7 @@
   --mono: 'Courier Prime', monospace;
 }
 
-/* ---------- Base ---------- */
+/* ---------- 1. Base ---------- */
 
 *,
 *::before,
@@ -72,7 +93,7 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-/* ---------- Botones ---------- */
+/* ---------- 2. Botones ---------- */
 
 .boton {
   display: flex;
@@ -107,7 +128,7 @@ textarea:focus-visible {
   color: var(--negativo);
 }
 
-/* ---------- Cabecera ---------- */
+/* ---------- 3. Cabecera ---------- */
 
 .cabecera__fila {
   display: flex;
@@ -165,7 +186,7 @@ textarea:focus-visible {
   display: none;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- 4. Hero ---------- */
 
 .hero {
   padding: 1.5rem 0 4rem;
@@ -221,7 +242,7 @@ textarea:focus-visible {
   transform: rotate(2deg);
 }
 
-/* ---------- Secciones ---------- */
+/* ---------- 5. Secciones ---------- */
 
 .seccion {
   padding: 4.5rem 0;
@@ -258,7 +279,7 @@ textarea:focus-visible {
   color: var(--grafito);
 }
 
-/* ---------- Tabla de procesos: en celular cada fila es una tarjeta ---------- */
+/* ---------- 6. Tabla de procesos (en celular, cada fila es una tarjeta) ---------- */
 
 .tabla {
   width: 100%;
@@ -344,7 +365,7 @@ textarea:focus-visible {
   font-size: 1.1875rem;
 }
 
-/* ---------- Escaneo y extras ---------- */
+/* ---------- 7. Escaneo y extras ---------- */
 
 #procesos .contenedor > h3 {
   margin-bottom: 1.25rem;
@@ -394,7 +415,7 @@ textarea:focus-visible {
   font-weight: 400;
 }
 
-/* ---------- Lo que recibes ---------- */
+/* ---------- 8. Lo que recibes ---------- */
 
 .recibes {
   display: flex;
@@ -431,7 +452,7 @@ textarea:focus-visible {
   background-position: 0 7px;
 }
 
-/* ---------- Cómo enviar: pasos ---------- */
+/* ---------- 9. Cómo enviar: pasos ---------- */
 
 .enviar__fila {
   display: flex;
@@ -487,7 +508,7 @@ textarea:focus-visible {
   line-height: 1.6;
 }
 
-/* ---------- Sobre de revelado (formulario) ---------- */
+/* ---------- 10. Sobre de revelado (formulario) ---------- */
 
 .sobre {
   display: flex;
@@ -673,7 +694,7 @@ textarea:focus-visible {
   line-height: 1.5;
 }
 
-/* ---------- Pie de página ---------- */
+/* ---------- 11. Pie de página ---------- */
 
 .pie {
   padding: 4.5rem 0 2rem;
@@ -730,7 +751,7 @@ textarea:focus-visible {
   font-size: 1rem;
 }
 
-/* ---------- Estados :hover y :focus ---------- */
+/* ---------- 12. Estados :hover y :focus ---------- */
 
 .pie a:hover,
 .pie a:focus-visible {
@@ -777,7 +798,7 @@ textarea:focus-visible {
   outline-color: var(--negativo);
 }
 
-/* ---------- Casos límite ---------- */
+/* ---------- 13. Casos límite ---------- */
 
 img,
 svg {
@@ -795,7 +816,7 @@ li {
    Pantallas mayores (mobile-first: solo se agrega, no se quita)
    ============================================================ */
 
-/* ---------- Tableta: 768 px ---------- */
+/* ---------- 14. Tableta: 768 px ---------- */
 
 @media (min-width: 768px) {
   .contenedor {
@@ -953,7 +974,7 @@ li {
   }
 }
 
-/* ---------- Escritorio: 1024 px ---------- */
+/* ---------- 15. Escritorio: 1024 px ---------- */
 
 @media (min-width: 1024px) {
   .cabecera__fila {
@@ -1003,7 +1024,7 @@ li {
   }
 }
 
-/* Modo de alto contraste de Windows: el chip elegido no puede depender del color de fondo */
+/* ---------- 16. Alto contraste de Windows (forced-colors): el chip elegido no depende del color de fondo ---------- */
 @media (forced-colors: active) {
   .chip input:checked + span {
     outline: 3px solid CanvasText;
