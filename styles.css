@@ -10,7 +10,7 @@
   --plata: #A8A59D;
   --grafito: #55524C;
   --campo: #F7F7F2;
-  --display: 'Archivo Black', sans-serif;
+  --display: 'Archivo Black', 'Arial Black', sans-serif;
   --texto: 'Source Serif 4', serif;
   --borde: 'Barlow Condensed', sans-serif;
   --mono: 'Courier Prime', monospace;
@@ -579,6 +579,12 @@ textarea:focus-visible {
   opacity: 1;
 }
 
+.campo__req {
+  color: var(--grafito);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
 .campo__ayuda {
   display: block;
   margin-top: 0.25rem;
@@ -587,9 +593,7 @@ textarea:focus-visible {
 }
 
 /* Campo con dato incorrecto: borde grueso y subrayado, sin depender del color */
-.campo input:user-invalid,
-.campo select:user-invalid,
-.campo textarea:user-invalid {
+.campo input:user-invalid {
   border-width: 2px 2px 6px;
 }
 
@@ -766,12 +770,10 @@ textarea:focus-visible {
 }
 
 /* Sobre fondo claro el foco es negro, no amarillo */
-.sobre a:focus-visible,
 .sobre button:focus-visible,
 .sobre input:focus-visible,
 .sobre select:focus-visible,
-.sobre textarea:focus-visible,
-.seccion--claro a:focus-visible {
+.sobre textarea:focus-visible {
   outline-color: var(--negativo);
 }
 
@@ -802,7 +804,6 @@ li {
 
   /* Cabecera */
   .cabecera__fila {
-    padding-top: 1.5rem;
     padding-bottom: 1.5rem;
   }
 
@@ -816,7 +817,6 @@ li {
 
   .menu .boton--chico {
     display: flex;
-    min-height: 48px;
     padding: 0.75rem 1.375rem;
     font-size: 1.125rem;
   }
@@ -922,7 +922,6 @@ li {
 
   .recibes {
     flex-direction: row;
-    gap: 2.5rem;
   }
 
   .recibes li {
@@ -990,9 +989,6 @@ li {
 
   .sobre {
     flex: 1 1 0;
-  }
-
-  .sobre {
     padding: 2.25rem;
   }
 
@@ -1004,5 +1000,13 @@ li {
 
   .sobre__fila .campo {
     flex: 1 1 12rem;
+  }
+}
+
+/* Modo de alto contraste de Windows: el chip elegido no puede depender del color de fondo */
+@media (forced-colors: active) {
+  .chip input:checked + span {
+    outline: 3px solid CanvasText;
+    outline-offset: -6px;
   }
 }
