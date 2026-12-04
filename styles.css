@@ -20,6 +20,7 @@
    14. Tableta: 768 px
    15. Escritorio: 1024 px
    16. Alto contraste de Windows
+   17. Aparición al hacer scroll
    ========================================================================== */
 
 :root {
@@ -1037,5 +1038,34 @@ li {
   .chip input:checked + span {
     outline: 3px solid CanvasText;
     outline-offset: -6px;
+  }
+}
+
+/* ---------- 17. Aparición al hacer scroll ---------- */
+
+/* Efecto decorativo, solo CSS y sin JavaScript. Cada bloque aparece con un fundido
+   suave al entrar en pantalla. Si el navegador no lo soporta o la persona pidió
+   reducir el movimiento, el contenido se ve normal desde el principio. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        translate: 0 1.5rem;
+      }
+    }
+
+    .seccion h2,
+    .seccion__lead,
+    #procesos .contenedor > h3,
+    .tabla tbody tr,
+    .extras__item,
+    .recibes li,
+    .pasos li,
+    .sobre {
+      animation: aparecer auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
   }
 }
