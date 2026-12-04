@@ -1058,7 +1058,7 @@ li {
     @keyframes aparecer {
       from {
         opacity: 0;
-        translate: 0 1.5rem;
+        translate: 0 2rem;
       }
     }
 
@@ -1072,7 +1072,7 @@ li {
     .sobre {
       animation: aparecer auto linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+      animation-range: entry 0% cover 25%;
     }
   }
 }
