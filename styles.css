@@ -323,7 +323,7 @@ textarea:focus-visible {
 
 .tabla td::before {
   content: attr(data-label);
-  flex: none;
+  flex: 0 1 auto;
   color: var(--ambar);
   font-family: var(--borde);
   font-size: 1.1875rem;
@@ -498,6 +498,20 @@ textarea:focus-visible {
   border-radius: 4px;
   background: var(--papel);
   color: var(--negativo);
+}
+
+/* Mensaje que aparece solo despues de enviar (la URL termina en #enviado), sin JavaScript */
+.sobre__exito {
+  display: none;
+}
+
+.sobre__exito:target {
+  display: block;
+  padding: 1rem;
+  border: 2px solid var(--negativo);
+  border-radius: 3px;
+  background: var(--campo);
+  font-weight: 600;
 }
 
 .sobre__cabecera {
@@ -702,6 +716,7 @@ textarea:focus-visible {
   align-items: center;
   min-height: 44px;
   color: var(--plata);
+  overflow-wrap: anywhere;
   text-decoration: none;
 }
 

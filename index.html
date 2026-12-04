@@ -169,7 +169,8 @@
         </ol>
       </div>
 
-      <form class="sobre" method="get" action="#enviar" aria-label="Sobre de revelado">
+      <form class="sobre" method="get" action="#enviado" aria-label="Sobre de revelado">
+        <p class="sobre__exito" id="enviado" role="status">Recibimos tu sobre. Te escribimos por WhatsApp con el total.</p>
         <div class="sobre__cabecera">
           <p class="sobre__titulo">Sobre de revelado</p>
           <p class="sobre__numero">Nº 0413</p>
@@ -182,7 +183,7 @@
           </div>
           <div class="campo">
             <label for="wsp">WhatsApp</label>
-            <input id="wsp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9 ]{9,13}" title="Escribe tu número de 9 dígitos, sin +51" aria-describedby="wsp-ayuda">
+            <input id="wsp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required pattern="9[0-9]{2} ?[0-9]{3} ?[0-9]{3}" title="Escribe tu número de 9 dígitos que empieza con 9, sin +51" aria-describedby="wsp-ayuda">
             <span class="campo__ayuda" id="wsp-ayuda">9 dígitos, sin +51</span>
           </div>
         </div>
