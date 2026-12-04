@@ -525,7 +525,6 @@ textarea:focus-visible {
 }
 
 .campo {
-  flex: 1 1 12rem;
   min-width: 0;
 }
 
@@ -754,4 +753,236 @@ textarea:focus-visible {
 .sobre textarea:focus-visible,
 .seccion--claro a:focus-visible {
   outline-color: var(--negativo);
+}
+
+/* ---------- Casos límite ---------- */
+
+img,
+svg {
+  max-width: 100%;
+}
+
+td,
+th,
+p,
+li {
+  overflow-wrap: break-word;
+}
+
+/* ============================================================
+   Pantallas mayores (mobile-first: solo se agrega, no se quita)
+   ============================================================ */
+
+/* ---------- Tableta: 768 px ---------- */
+
+@media (min-width: 768px) {
+  .contenedor {
+    padding: 0 4rem;
+  }
+
+  /* Cabecera */
+  .cabecera__fila {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .menu {
+    gap: 0 2rem;
+  }
+
+  .menu a {
+    font-size: 1.125rem;
+  }
+
+  .menu .boton--chico {
+    display: flex;
+    min-height: 48px;
+    padding: 0.75rem 1.375rem;
+    font-size: 1.125rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 2.5rem 0 5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.25rem, 6.2vw, 5.5rem);
+    margin-bottom: 2rem;
+  }
+
+  .hero__lead {
+    margin-bottom: 2.25rem;
+    font-size: 1.3125rem;
+  }
+
+  .hero__acciones {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  /* Secciones */
+  .seccion {
+    padding: 6.5rem 0;
+  }
+
+  /* Tabla de procesos: vuelve a ser una tabla */
+  .tabla {
+    display: table;
+  }
+
+  .tabla thead {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .tabla tbody {
+    display: table-row-group;
+  }
+
+  .tabla tr {
+    display: table-row;
+    padding: 0;
+  }
+
+  .tabla thead tr {
+    border-bottom: 0;
+  }
+
+  .tabla th,
+  .tabla td {
+    display: table-cell;
+    padding: 1.5rem 1rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .tabla td::before {
+    content: none;
+  }
+
+  .tabla thead th {
+    padding: 0.875rem 1rem;
+    border-bottom: 2px solid var(--ambar);
+    color: var(--ambar);
+    font-family: var(--borde);
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+
+  .tabla tbody th {
+    margin: 0;
+    padding: 1.5rem 1rem;
+  }
+
+  .tabla td.tabla__precio,
+  .tabla thead th:last-child {
+    text-align: right;
+  }
+
+  .tabla td.tabla__precio {
+    display: table-cell;
+  }
+
+  /* Extras y "Lo que recibes" en columnas */
+  .extras {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .extras__item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .recibes {
+    flex-direction: row;
+    gap: 2.5rem;
+  }
+
+  .recibes li {
+    flex: 1 1 0;
+  }
+
+  .sobre {
+    max-width: 560px;
+  }
+
+  /* Pie */
+  .pie__columnas {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .pie__marca {
+    flex: 1 1 18rem;
+  }
+
+  .pie__nav {
+    flex: 0 1 12rem;
+  }
+
+  .pie__contacto {
+    flex: 0 1 16rem;
+  }
+}
+
+/* ---------- Escritorio: 1024 px ---------- */
+
+@media (min-width: 1024px) {
+  .cabecera__fila {
+    flex-wrap: nowrap;
+  }
+
+  /* Hero en dos columnas: texto a la izquierda, hoja de contactos a la derecha */
+  .hero__fila {
+    flex-direction: row;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .hero__texto {
+    flex: 1 1 0;
+  }
+
+  .hoja-envoltura {
+    flex: 0 0 clamp(26rem, 45%, 30.5rem);
+    margin-left: auto;
+  }
+
+  /* Pasos junto al formulario */
+  .enviar__fila {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 4.5rem;
+  }
+
+  .enviar__pasos {
+    flex: 1 1 0;
+  }
+
+  .sobre {
+    flex: 1 1 0;
+  }
+
+  .sobre {
+    padding: 2.25rem;
+  }
+
+  .sobre__fila {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .sobre__fila .campo {
+    flex: 1 1 12rem;
+  }
 }
