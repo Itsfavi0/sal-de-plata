@@ -1,0 +1,218 @@
+/* Sal de Plata — hoja de estilos. Se diseña primero para celular (320 px)
+   y se amplía con media queries al final del archivo. */
+
+:root {
+  --negativo: #121110;
+  --cuarto: #1F1D1A;
+  --ambar: #F0922F;
+  --papel: #ECECE6;
+  --lapiz: #F7D31C;
+  --plata: #A8A59D;
+  --grafito: #55524C;
+  --campo: #F7F7F2;
+  --display: 'Archivo Black', sans-serif;
+  --texto: 'Source Serif 4', serif;
+  --borde: 'Barlow Condensed', sans-serif;
+  --mono: 'Courier Prime', monospace;
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--negativo);
+  color: var(--papel);
+  font-family: var(--texto);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin: 0;
+}
+
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Foco visible: amarillo sobre fondo oscuro, negro sobre fondo claro */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--lapiz);
+  outline-offset: 3px;
+}
+
+/* ---------- Botones ---------- */
+
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.875rem 1.75rem;
+  border: 2px solid var(--ambar);
+  border-radius: 4px;
+  background: var(--ambar);
+  color: var(--negativo);
+  font-family: var(--texto);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--papel);
+  border-color: var(--papel);
+}
+
+.boton--contorno {
+  background: transparent;
+  border-color: var(--papel);
+  color: var(--papel);
+}
+
+.boton--contorno:hover {
+  background: var(--papel);
+  color: var(--negativo);
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--papel);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--ambar);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+}
+
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--papel);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--ambar);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* En celular el boton ya esta en el hero, justo debajo */
+.menu .boton--chico {
+  display: none;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 1.5rem 0 4rem;
+}
+
+.hero__fila {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.hero__texto {
+  min-width: 0;
+}
+
+.hero h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.25rem, 11.5vw, 3.25rem);
+  line-height: 1.02;
+}
+
+.hero__lead {
+  max-width: 27em;
+  margin-bottom: 2rem;
+  font-size: 1.1875rem;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero__nota {
+  color: var(--plata);
+  font-size: 1.0625rem;
+  font-style: italic;
+}
+
+/* El margen absorbe el giro de 2 grados para que no cree desplazamiento horizontal */
+.hoja-envoltura {
+  overflow: hidden;
+  padding: 1.5rem;
+}
+
+.hoja {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+  transform: rotate(2deg);
+}
