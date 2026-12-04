@@ -144,13 +144,17 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  color: var(--papel);
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
 }
 
-.menu a:hover {
+/* El boton de la cabecera conserva los colores de .boton (texto oscuro sobre ambar) */
+.menu a:not(.boton) {
+  color: var(--papel);
+}
+
+.menu a:not(.boton):hover {
   color: var(--ambar);
   text-decoration: underline;
   text-underline-offset: 0.3em;
