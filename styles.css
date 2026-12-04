@@ -939,6 +939,13 @@ li {
     display: table-cell;
   }
 
+  /* Encabezados y columnas cortas no se parten en dos líneas; "Cómo lo revelamos" sí puede */
+  .tabla thead th,
+  .tabla td[data-label="Formatos"],
+  .tabla td[data-label="Sale en"] {
+    white-space: nowrap;
+  }
+
   /* Extras y "Lo que recibes" en columnas */
   .extras {
     flex-direction: row;
